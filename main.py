@@ -1,7 +1,9 @@
+import sys
+from circleshape import CircleShape
 import pygame
 from constants import *
 from player import Player
-from asteroid import *
+from asteroid import Asteroid
 from asteroidfield import AsteroidField
 
 
@@ -23,9 +25,12 @@ def main():
     while True:
         for event in pygame.event.get():
           if event.type == pygame.QUIT:
-            return
-        asteroids.update(dt)
+            return        
         updatable.update(dt)
+        for asteroid in asteroids:
+           if player.collision(asteroid):
+              print("Game Over!")
+              sys.exit()
         screen.fill((0,0,0))
         for sprite in drawable:
            sprite.draw(screen)

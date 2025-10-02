@@ -36,7 +36,7 @@ def main():
         for asteroid in asteroids:
            for shot in shots:
               if shot.collision(asteroid):
-                 asteroid.kill()
+                 asteroid.split()
                  shot.kill()
                  break
         screen.fill((0,0,0))

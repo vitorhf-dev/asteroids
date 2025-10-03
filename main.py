@@ -143,8 +143,6 @@ def main():
                if shot.collision(asteroid):
                   spawn_explosion(asteroid.position.x, asteroid.position.y, (200,200,200), count=10)
                   if asteroid.radius <= ASTEROID_MIN_RADIUS and random.random() < 0.10:
-                  spawn_explosion(asteroid.position.x, asteroid.position.y, (200,200,200), count=10)
-                  if asteroid.radius <= ASTEROID_MIN_RADIUS and random.random() < 0.20:
                      NukePickup(asteroid.position.x, asteroid.position.y)
                   state["score"] += points_for(asteroid.radius, nuked=False)
                   asteroid.split()

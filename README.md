@@ -1,6 +1,6 @@
 Instruções PT-BR:
 Para jogar o jogo será necessário ter o Python instalado no seu computador. Para instala-lo basta baixar ele do site oficial: python.org
-Caso use o Windows Explorer com o Python instalado basta clicar duas vezes no arquivo para executa-lo.
+Caso use o Windows Explorer com o Python instalado basta clicar duas vezes no arquivo para executa-lo e apertar ENTER no menu.
 Caso use algum tipo de terminal, naveque até a pasta do mesmo usando o comando:
 
 cd caminho/para/pasta 

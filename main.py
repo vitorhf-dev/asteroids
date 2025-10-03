@@ -5,6 +5,7 @@ from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
+from utils import point_for
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
          "shots": shots,
          "player": player,
          "asteroid_field": asteroid_field,
+         "score": 0,
       }
    
    print("Starting Asteroids!")
@@ -43,6 +45,11 @@ def main():
       surf = font.render(text, True, (255, 255, 255))
       rect = surf.get_rect(center=(SCREEN_WIDTH // 2, y))
       screen.blit(surf, rect)
+   
+   def draw_score(screen, score):
+    font = pygame.font.SysFont(None, 28)
+    surf = font.render(f"Score: {score}", True, (255, 255, 255))
+    screen.blit(surf, (10, 10))
 
 
 
@@ -79,6 +86,7 @@ def main():
          for asteroid in asteroids:
             for shot in shots:
                if shot.collision(asteroid):
+                  state["score"] += point_for(asteroid.radius, nuked=False)
                   asteroid.split()
                   shot.kill()
                   break
@@ -86,6 +94,10 @@ def main():
          screen.fill((0,0,0))
          for sprite in drawable:
             sprite.draw(screen)
+         
+         for sprite in state["drawable"]:
+           sprite.draw(screen)
+           draw_score(screen, state["score"])
 
       elif game_state == GAME_OVER:
          screen.fill((0,0,0))

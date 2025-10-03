@@ -8,6 +8,7 @@ from shot import Shot
 from utils import *
 from nuke_pickup import *
 import random
+from particle import Particle
 
 
 def main():
@@ -21,12 +22,14 @@ def main():
       drawable = pygame.sprite.Group()
       asteroids = pygame.sprite.Group()
       shots = pygame.sprite.Group()
+      particles = pygame.sprite.Group()
 
       Shot.containers = (shots, updatable, drawable)
       AsteroidField.containers = (updatable,)
       Asteroid.containers = (asteroids, updatable, drawable)
       Player.containers = (updatable, drawable)
       NukePickup.containers = (pickups, updatable, drawable)
+      Particle.containers = (particles, updatable, drawable)
 
       player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
       asteroid_field = AsteroidField()
@@ -41,6 +44,7 @@ def main():
          "score": 0,
          "pickups": pickups,
          "nuke_effect": {"timer": 0.0, "pos": None, "duration": 0.6, "elapsed": 0.0},
+         "particles": particles,
       }
    
    print("Starting Asteroids!")
@@ -85,6 +89,15 @@ def main():
       center = (int(eff["pos"].x), int(eff["pos"].y))
       pygame.draw.circle(screen, color, center, radius, width)
    
+   def spawn_explosion(x, y, base_color=(255,255,255), count=12):
+      for _ in range(count):
+         angle = random.uniform(0, 300)
+         speed = random.uniform(80, 200)
+         vel = pygame.Vector2(0, -1).rotate(angle) * speed
+         size = random.randint(1, 3)
+         life = random.uniform(0.25, 0.5)
+         Particle(x, y, vel, base_color, life, size)
+   
 
    while True:
       for event in pygame.event.get():
@@ -128,6 +141,7 @@ def main():
          for asteroid in asteroids:
             for shot in shots:
                if shot.collision(asteroid):
+                  spawn_explosion(asteroid.position.x, asteroid.position.y, (200,200,200), count=10)
                   if asteroid.radius <= ASTEROID_MIN_RADIUS and random.random() < 0.20:
                      NukePickup(asteroid.position.x, asteroid.position.y)
                   state["score"] += points_for(asteroid.radius, nuked=False)

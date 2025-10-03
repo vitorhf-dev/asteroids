@@ -2,6 +2,7 @@ import pygame
 from circleshape import *
 from constants import *
 from shot import Shot
+from utils import *
 
 class Player(CircleShape):
     def __init__(self, x, y):
@@ -37,6 +38,9 @@ class Player(CircleShape):
             self.move(-dt)
         if keys[pygame.K_SPACE]:
             self.shoot()
+        self.position.x, self.position.y = wrap_position(
+        self.position.x, self.position.y, SCREEN_WIDTH, SCREEN_HEIGHT
+    )
     
     def shoot(self):
         if self.cooldown > 0:

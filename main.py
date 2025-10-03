@@ -44,6 +44,8 @@ def main():
       rect = surf.get_rect(center=(SCREEN_WIDTH // 2, y))
       screen.blit(surf, rect)
 
+
+
    while True:
       for event in pygame.event.get():
          if event.type == pygame.QUIT:
@@ -67,7 +69,7 @@ def main():
          asteroids = state["asteroids"]
          shots = state["shots"]
          player = state["player"]
-         
+
          updatable.update(dt)
 
          for asteroid in asteroids:

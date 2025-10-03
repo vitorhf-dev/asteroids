@@ -3,6 +3,7 @@ import pygame
 from constants import *
 import random
 from player import *
+from utils import *
 
 class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
@@ -11,6 +12,9 @@ class Asteroid(CircleShape):
         pygame.draw.circle(screen, (255,255,255), self.position, self.radius, 2)
     def update(self, dt):
         self.position += self.velocity * dt
+        self.position.x, self.position.y = wrap_position(
+            self.position.x, self.position.y, SCREEN_WIDTH, SCREEN_HEIGHT
+        )
     def split(self):
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
